@@ -15,9 +15,11 @@ import '/main.dart';
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 class HomePage extends ConsumerStatefulWidget  {
-	const HomePage({super.key, required this.title});
-	final String title;
 
+	// ==================================================
+	const HomePage({super.key});
+
+	// ==================================================
 	@override
 	HomePageState createState() => HomePageState();
 }
@@ -31,7 +33,15 @@ class HomePageState extends ConsumerState<HomePage> {
 		source.count++;
 
 		await isoUpdate( count: source.count );
-		console.write('isolate increment complete | ${source.id} | ${source.count}');
+		console.write('isolate | ++ | ID: ${source.id} | ${source.count}');
+	}
+
+	// ==================================================
+	Future<void> isoDecrement( Vault source ) async {
+		source.count--;
+
+		await isoUpdate( count: source.count );
+		console.write('isolate | -- | ID: ${source.id} | ${source.count}');
 	}
 
 	// ==================================================
@@ -43,7 +53,7 @@ class HomePageState extends ConsumerState<HomePage> {
 		Isar isar = ref.watch(isarProvider);
 		await isar.writeTxn( () async { isar.vaults.put( vault ); } );
 
-		console.write('direct increment complete  | ${vault.id} | ${vault.count}');
+		console.write('direct  | ++ | ID: ${vault.id} | ${vault.count}');
 	}
 
 	// ==================================================
@@ -56,12 +66,12 @@ class HomePageState extends ConsumerState<HomePage> {
 			, error: (err, stack) => Center(child: Text('Error: $err'))
 			, data: ( vault ){
 
-				Tracer.marker( 'homepage', 'builder | ${vault.id} | ${vault.count}' );
+				Tracer.marker( 'homepage', 'builder | ID: ${vault.id} | ${vault.count}' );
 
 				return Scaffold(
 					appBar: AppBar(
 						backgroundColor: Theme.of(context).colorScheme.inversePrimary
-						, title: Text(widget.title)
+						, title: Text('Demo - Isar, Riverpod & Isolates')
 					)
 					, backgroundColor: Colors.blueGrey.shade100
 					, body: Center(
@@ -78,6 +88,10 @@ class HomePageState extends ConsumerState<HomePage> {
 								, ElevatedButton(
 									onPressed: () => isoIncrement( vault )
 									, child: Text('Isolate Increment')
+								)
+								, ElevatedButton(
+									onPressed: () => isoDecrement( vault )
+									, child: Text('Isolate Decrement')
 								)
 								, ElevatedButton(
 									onPressed: () => directIncrement( vault )

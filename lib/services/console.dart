@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:google_fonts/google_fonts.dart';
 // ==================================================
 
 //===========================================================================
@@ -65,7 +66,11 @@ class Console extends ConsumerWidget {
 						, enableInteractiveSelection: false
 						, maxLines: 30
 						, onTap: () => clear()
-						, style: TextStyle(fontSize: 10, fontFamily: 'PTMono', color: Colors.black )
+						, style: GoogleFonts.getFont(
+							'Roboto Mono'
+							, color: Colors.black
+							, fontSize: 10
+						)
 						, controller: _messageController
 						, scrollController: scrollController
 						, decoration: InputDecoration(

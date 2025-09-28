@@ -44,7 +44,7 @@ class MyApp extends StatelessWidget {
 			, theme: ThemeData(
 				 colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrangeAccent)
 			)
-			, home: const HomePage(title: 'Deme Counter')
+			, home: const HomePage()
 		);
 	}
 }
