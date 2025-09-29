@@ -2,7 +2,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:isar/isar.dart';
 // ==================================================
-import '/database/dbWatcher.dart';
 import '/database/vault.dart';
 // ==================================================
 import '/services/tracer.dart';
@@ -26,10 +25,13 @@ class VaultService extends _$VaultService {
 	@override
 	Future<Vault> build() async {
 		Tracer.marker('VaultService', 'build');
-
-		AsyncValue watcher = ref.watch(dBWatcherProvider);   // I thought watching this here would cause a rebuild
-
 		Isar isar = ref.read(isarProvider);
+
+		Stream<void> watcher = isar.vaults.watchLazy();
+		watcher.listen( (_) async {
+			ref.invalidateSelf();
+		} ) ;
+
 		Vault? vault = await isar.vaults.where().findFirst();
 
 		if( vault == null ){

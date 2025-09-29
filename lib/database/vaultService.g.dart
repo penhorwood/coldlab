@@ -6,7 +6,7 @@ part of 'vaultService.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$vaultServiceHash() => r'fc3d38f689124217e735de7522395fee817ccbf6';
+String _$vaultServiceHash() => r'f09c4f1bf623c4586df8e56ebcef26272e087063';
 
 /// See also [VaultService].
 @ProviderFor(VaultService)
