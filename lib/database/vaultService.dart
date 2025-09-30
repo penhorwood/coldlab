@@ -27,11 +27,6 @@ class VaultService extends _$VaultService {
 		Tracer.marker('VaultService', 'build');
 		Isar isar = ref.read(isarProvider);
 
-		Stream<void> watcher = isar.vaults.watchLazy();
-		watcher.listen( (_) async {
-			ref.invalidateSelf();
-		} ) ;
-
 		Vault? vault = await isar.vaults.where().findFirst();
 
 		if( vault == null ){

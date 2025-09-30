@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:isar/isar.dart';
 // ==================================================
+import 'database/dbwatcher.dart';
+// ==================================================
 import '/services/initialization.dart';
 import '/services/iso.dart';
 import '/services/tracer.dart';
@@ -15,6 +17,7 @@ final isarProvider = Provider<Isar>( (ref){ throw UnimplementedError(); } );
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 void main() async {
 	final Initialization initializer = Initialization();
+	final DBWatcher dbWatcher = DBWatcher();
 	Map primed = await initializer.primer();
 	Isar isar = primed['isar'];
 
@@ -24,19 +27,46 @@ void main() async {
 		]
 	);
 
+	dbWatcher.init( isar: isar, container: container );
+
 	runApp(
 		UncontrolledProviderScope(
 			container: container
-			, child: const MyApp()
+			, child: Counter()
 		)
 	);
 }
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-class MyApp extends StatelessWidget {
-	const MyApp({super.key});
+class Counter extends StatefulWidget {
 
-	// This widget is the root of your application.
+	const Counter({
+		super.key
+	});
+
+	// ==================================================
+	@override
+	CounterState createState() => CounterState();
+}
+
+class CounterState extends State<Counter> {
+	final DBWatcher dbWatcher = DBWatcher();
+
+	// ==================================================
+	@override
+	void initState(){
+		super.initState();
+		dbWatcher.setupWatchers();
+	}
+
+	// ==================================================
+	@override
+	void dispose(){
+		dbWatcher.stopWatchers();
+		super.dispose();
+	}
+
+	// ==================================================
 	@override
 	Widget build(BuildContext context) {
 		return MaterialApp(
